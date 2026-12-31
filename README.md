@@ -30,3 +30,24 @@ Use `Get-ChildItem -Force` to include hidden folders.
 | mlruns/ | Optional local MLflow storage, depending on server settings. |
 
 The entry point is `main.py`. It splits the data, trains the model and writes evaluation files. `dataset.py` exports and checks the Iris CSV. `tracking.py` sends parameters, metrics and files to MLflow. The server command selects the SQLite database. The client reads `MLFLOW_TRACKING_URI` from the environment and defaults to http://127.0.0.1:5000. No .env file is needed.
+
+## Day 3 · Experiment lifecycle
+
+```text
+scikit-learn Iris -> data/sample_dataset.csv -> pandas checks
+                                                     |
+                                           stratified split
+                                             /           \
+                              120 training rows       30 test rows
+                                     |                    |
+                          scale + fit classifier ---> predictions
+                                                          |
+                                          metrics + CSVs + plot
+                                             /            \
+                                      local report     MLflow run
+                                                        (online)
+```
+
+The four inputs measure sepal and petal length and width in centimetres. The target is the species. The scaler learns only from training rows. The test labels are used to score predictions.
+
+**Tracking** groups runs into an experiment and records settings and scores under a run ID. **Artifact storage** keeps files such as the dataset, predictions and chart linked to that run. The **model registry** can give a logged model a name and version for later review or deployment. Registration is a separate step outside this exercise.
