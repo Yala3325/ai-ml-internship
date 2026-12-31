@@ -57,3 +57,11 @@ The four inputs measure sepal and petal length and width in centimetres. The tar
 Run `python dataset.py` for the terminal summary or `python preview.py` for the local Tkinter window. On Windows, `python preview.py --capture` saves the window using Pillow. The CSV has four float64 columns and one species label, with 50 observations per species and no missing values. The first five rows are all setosa because the source is ordered by species.
 
 ![First five rows of the local Iris CSV](docs/day4_data.png)
+
+## Day 5 · Results
+
+The project uses logistic regression to predict a flower’s species from four measurements. It trained on 120 of the 150 scikit-learn Iris observations and evaluated 30 held-out flowers, ten per species. The offline run classified 28 of 30 correctly (93.33% accuracy and 0.9333 macro F1), with parameters and scores in [the results CSV](results/week1_results.csv).
+
+![Petal measurements for all three species](results/petals.png)
+
+[Review the individual predictions](results/predictions.csv). The row_id column uses zero-based CSV row numbers excluding the header.
