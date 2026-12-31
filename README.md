@@ -51,3 +51,9 @@ scikit-learn Iris -> data/sample_dataset.csv -> pandas checks
 The four inputs measure sepal and petal length and width in centimetres. The target is the species. The scaler learns only from training rows. The test labels are used to score predictions.
 
 **Tracking** groups runs into an experiment and records settings and scores under a run ID. **Artifact storage** keeps files such as the dataset, predictions and chart linked to that run. The **model registry** can give a logged model a name and version for later review or deployment. Registration is a separate step outside this exercise.
+
+## Day 4 · Inspect the dataset
+
+Run `python dataset.py` for the terminal summary or `python preview.py` for the local Tkinter window. On Windows, `python preview.py --capture` saves the window using Pillow. The CSV has four float64 columns and one species label, with 50 observations per species and no missing values. The first five rows are all setosa because the source is ordered by species.
+
+![First five rows of the local Iris CSV](docs/day4_data.png)
