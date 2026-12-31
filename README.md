@@ -14,3 +14,19 @@ mlflow ui --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db
 Leave that terminal running. Open http://127.0.0.1:5000 and capture the UI as `docs/day1_mlflow.png`. In another PowerShell window in this directory, run `.\venv\Scripts\python.exe main.py`. Select **Week 1 Iris** and open **logistic-regression** to inspect parameters, metrics and artifacts. Save the run screenshot as `docs/week1_output.png`. Stop the server with Ctrl+C.
 
 **Execution status** — Python 3.14 on Windows. PyPI was unreachable from pip, so the local run uses a virtual environment with access to installed packages (`python -m venv --system-site-packages venv`). MLflow installation, tracking and UI screenshots remain pending. Run `python main.py --offline` to reproduce the CSV and chart without a server.
+
+## Day 2 · Project map
+
+Use `Get-ChildItem -Force` to include hidden folders.
+
+| Directory | Purpose |
+|---|---|
+| data/ | Iris observations exported by the loader. |
+| docs/ | Evidence captured from the application. |
+| results/ | Evaluation metrics, predictions and feature plot. |
+| venv/ | Local Python interpreter and dependencies, ignored by Git. |
+| .git/ | Local commits and branch metadata. |
+| mlartifacts/ | Local artifact directory when created by the tracking server. |
+| mlruns/ | Optional local MLflow storage, depending on server settings. |
+
+The entry point is `main.py`. It splits the data, trains the model and writes evaluation files. `dataset.py` exports and checks the Iris CSV. `tracking.py` sends parameters, metrics and files to MLflow. The server command selects the SQLite database. The client reads `MLFLOW_TRACKING_URI` from the environment and defaults to http://127.0.0.1:5000. No .env file is needed.
