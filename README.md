@@ -33,26 +33,71 @@ The entry point is `main.py`. It splits the data, trains the model and writes ev
 
 ## Day 3 · Experiment lifecycle
 
+## Day 3 - Project Data Flow
+
+### Input
+
+The project accepts the Iris dataset containing sepal length, sepal width, petal length, petal width and flower species.
+
+### Processing
+
+- `dataset.py` loads and validates the dataset.
+- `main.py` splits the data, scales the features, trains the logistic regression model and evaluates its performance.
+- `tracking.py` logs experiment parameters, metrics and artifacts to MLflow.
+
+### Data Flow Diagram
+
 ```text
-scikit-learn Iris -> data/sample_dataset.csv -> pandas checks
-                                                     |
-                                           stratified split
-                                             /           \
-                              120 training rows       30 test rows
-                                     |                    |
-                          scale + fit classifier ---> predictions
-                                                          |
-                                          metrics + CSVs + plot
-                                             /            \
-                                      local report     MLflow run
-                                                        (online)
++---------------------------+
+|     Iris CSV Dataset      |
++-------------+-------------+
+              |
+              v
++---------------------------+
+| Loading and Validation    |
+|        dataset.py         |
++-------------+-------------+
+              |
+              v
++---------------------------+
+| Data Split and Scaling    |
+|          main.py          |
++-------------+-------------+
+              |
+              v
++---------------------------+
+| Logistic Regression       |
+| Model Training            |
++-------------+-------------+
+              |
+              v
++---------------------------+
+| Predictions and Metrics   |
++-------------+-------------+
+              |
+              v
++---------------------------+
+| MLflow Experiment Tracking|
+|        tracking.py        |
++-------------+-------------+
+              |
+              v
++---------------------------+
+| Results and Artifacts     |
++---------------------------+
 ```
 
-The four inputs measure sepal and petal length and width in centimetres. The target is the species. The scaler learns only from training rows. The test labels are used to score predictions.
+### Output
 
-**Tracking** groups runs into an experiment and records settings and scores under a run ID. **Artifact storage** keeps files such as the dataset, predictions and chart linked to that run. The **model registry** can give a logged model a name and version for later review or deployment. Registration is a separate step outside this exercise.
+The project generates flower species predictions, model accuracy, F1 score, CSV reports and data visualisations.
 
-## Day 4 · Inspect the dataset
+### ML Experiment Lifecycle
+
+**Experiment Tracking:** Records model parameters, metrics and experiment runs.
+
+**Model Registry:** Manages registered machine learning models and their versions. Model registration is outside the current project scope.
+
+**Artifact Storage:** Stores experiment output files such as datasets, predictions, reports and graphs.## Day 4 · Inspect the dataset
 
 Run `python dataset.py` for the terminal summary or `python preview.py` for the local Tkinter window. On Windows, `python preview.py --capture` saves the window using Pillow. The CSV has four float64 columns and one species label, with 50 observations per species and no missing values. The first five rows are all setosa because the source is ordered by species.
 
